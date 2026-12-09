@@ -6,8 +6,8 @@ description: Image alignement for mosaicing images, with focus on synchronizatio
 tags: university computer-vision
 categories: papers
 bibliography: 2022-10-18-mosaicing.bib
-
 ---
+
 Image mosaicing <d-cite key="GHOSH20161"></d-cite> is an effective means of constructing a single seamless image by aligning multiple partially overlapped images.
 In Computer Vision (CV), many applications, such as super-resolution imaging and medical imaging, require image mosaicing <d-cite key="Szeliski2006"></d-cite> require image mosaicing. This technique can also be used in panoramic stitching, allowing the creation of wide-angle images (without using fish-eye lenses) overcoming the difficulties in taking a photo with a very large field of view (FOV).
 Thus, image stitching algorithms have been used for decades to create the high-resolution photo-mosaics used to produce digital maps and satellite photos. Ideally, the resulting stitched image should be as natural as a real photo that covers the entire scene.
@@ -17,7 +17,7 @@ However, while creating a mosaic from only two overlapping images is a relativel
 More in depth, image mosaicing could be regarded as a special case of scene reconstruction where the images are related by planar homography only. This is a reasonable assumption if the images exhibit no parallax effects, <i>i.e.</i>, when the scene is approximately planar or the camera purely rotates about its optical centre.
 
 In general, this procedure can be divided into <b>image alignment</b> and <b>image compositing</b> steps.
-The goal of image alignment is to align the images into a common coordinate system (most of our work is related to this step). 
+The goal of image alignment is to align the images into a common coordinate system (most of our work is related to this step).
 The goal of image compositing is to overlay the aligned images on a larger canvas by merging pixel values of the overlapping portions and retaining pixels where no overlap occurs. It is usually performed in two steps: colour correction and blending. Colour correction is needed since neighbouring images can present different colours due to factors such as the exposure level and differences in the lighting condition.
 
 As stated in <d-cite key="Santellani2018"></d-cite> the result of image mosaicing should not be confused with orthophotos. In fact, the former allows the visualization of a wide area on a single image under perspective projection, whereas the latter considers orthographic projections.
@@ -34,7 +34,7 @@ Existing algorithms <d-cite key="Szeliski2006"></d-cite> for this task are broad
 In contrast, <i>feature-based algorithms</i> rely on the computation of transformations using a sparse set of low-level features and can be computationally less expensive. Commonly used low-level features (<i>e.g.</i>, edges, corners, pixels, colors, histograms) can be extracted exploiting a variety of approaches <d-cite key="Lowe2004"> </d-cite><d-cite key="10.1007/11744023_32"> </d-cite><d-cite key="10.1007/11744023_34"></d-cite><d-cite key="6885761"></d-cite>. In particular, <b>Brown et al.</b> <d-cite key="Brown2007"></d-cite> proved that formulating stitching as a multi-image matching problem and using invariant local features to find matches between the images, allows building a method insensitive to ordering, orientation, scale and illumination of the input images.
 
 Image alignment and colour correction can be both solved using graph synchronization techniques.
-The synchronization problem can be defined as follows: 
+The synchronization problem can be defined as follows:
 {% quote %}
 Given a graph where nodes are characterized by an unknown state, and edges measure the ratio (or difference) between the states of the connected nodes, try to infer the unknown states from the pairwise measures.
 {% endquote %}

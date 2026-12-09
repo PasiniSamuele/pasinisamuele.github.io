@@ -13,6 +13,7 @@ Our paper, “Cross-Site Scripting Adversarial Attacks Based on Deep Reinforceme
 This work was made possible thanks to my co-authors Gianluca Maragliano, Jinhan Kim, and Professor Paolo Tonella.
 
 Key Takeaways:
+
 - AI in security-critical systems requires caution: While Deep Learning and Language Models are increasingly used in software security, our work shows that their evaluation can be misleading if not carefully designed.
 - Adversarial testing pitfalls: We demonstrate how common evaluation pipelines can introduce hidden flaws (e.g., preprocessing artifacts) that make attacks appear more effective than they actually are.
 - From “how to” to “how not to”: By replicating and stress-testing prior work, we highlight incorrect practices in adversarial evaluation and propose a more reliable methodology.

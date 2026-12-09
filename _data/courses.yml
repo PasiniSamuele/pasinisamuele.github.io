@@ -38,7 +38,6 @@
       institution: Università della Svizzera italiana
       year: Fall 2025
 
-
 - title: Machine Learning
   type: time_table_teaching
 
@@ -55,7 +54,6 @@
       institution: ProfessionAI
       year: Spring 2024
 
-
 - title: Numerical Computing
   type: time_table_teaching
 
@@ -63,7 +61,7 @@
     - title: Teaching Assistant
       institution: Università della Svizzera italiana
       year: Fall 2024
-      
+
 - title: Data Management
   type: time_table_teaching
 
@@ -71,7 +69,3 @@
     - title: Teaching Assistant
       institution: Università della Svizzera italiana
       year: Spring 2024
-    
-
-    
-        

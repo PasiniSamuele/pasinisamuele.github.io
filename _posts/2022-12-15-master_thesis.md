@@ -17,7 +17,7 @@ However, my suggestion is to do NOT do it.
 I've had several interviews in the last few weeks, and, since I do not have any work experience, my Thesis was the main topic discussed and the greatest source of interest by the companies I have been in contact with.
 A short and less structured Thesis, such as a Portfolio, it would have denied me a big chance to make a positive impression.
 
-At the same time, it is relevant to choose a topic that is really found interesting,  otherwise the stress and work load will become unmanageable.
+At the same time, it is relevant to choose a topic that is really found interesting, otherwise the stress and work load will become unmanageable.
 
 Let's move to the content of my thesis.
 

@@ -16,6 +16,6 @@ My research is focused on proposing novel Deep Learning techniques to enhance th
 
 A heartfelt thank you to my advisors, Prof. Paolo Tonella and Dr. Jinhan Kim, for their priceless support throughout this research. I am also grateful to the Prospectus Committee for their feedback.
 
-While this milestone is a cause for celebration, it is just the beginning. There’s still much to achieve and I am excited to dive deeper into the research ahead. 
+While this milestone is a cause for celebration, it is just the beginning. There’s still much to achieve and I am excited to dive deeper into the research ahead.
 
 You can find some snapshots from this great moment in <a href = "https://pasinisamuele.github.io/moments/prospectus/">Moments</a>

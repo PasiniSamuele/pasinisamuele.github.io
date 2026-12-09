@@ -8,7 +8,6 @@ title: Formula USI at Universo!
 
 Formula USI at UniVerso 2025: Navigating Dynamic Tracks with AI!
 
-
 ---
 
 This past weekend, I had the opportunity to showcase our autonomous racing project, Formula USI, at UniVerso 2025, the open day of USI Università della Svizzera italiana. It was a great opportunity to present the latest advancements of AI-driven autonomous vehicles to a diverse group of visitors, ranging from curious children to tech enthusiasts.

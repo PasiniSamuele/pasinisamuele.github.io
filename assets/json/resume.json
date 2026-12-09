@@ -64,7 +64,6 @@
       "studyType": "PhD",
       "startDate": "2024",
       "endDate": "now"
-
     },
     {
       "institution": "Politecnico di Milano",
@@ -81,7 +80,6 @@
       "startDate": "2017",
       "endDate": "2020",
       "area": "Computer Science and Egineering"
-
     },
     {
       "institution": "IIS Jean Monnet",
@@ -90,16 +88,10 @@
       "startDate": "2012",
       "endDate": "2017",
       "area": "Computer Science"
-
-
     }
   ],
-  "awards": [
-
-  ],
-  "certificates": [
-   
-  ],
+  "awards": [],
+  "certificates": [],
   "publications": [
     {
       "name": "When Knowledge Changes: Metamorphic Testing of RAG Systems with Mutations",
@@ -147,39 +139,15 @@
   "skills": [
     {
       "name": "Programming Languages",
-      "keywords": [
-        "Python",
-        "C",
-        "C++",
-        "Javascript",
-        "Java",
-        "Matlab"
-      ]
+      "keywords": ["Python", "C", "C++", "Javascript", "Java", "Matlab"]
     },
     {
       "name": "Software Development",
-      "keywords": [
-        "Programming Paradigms",
-        "GIT",
-        "CLI",
-        "DBMS",
-        "Docker",
-        "AWS"
-      ]
+      "keywords": ["Programming Paradigms", "GIT", "CLI", "DBMS", "Docker", "AWS"]
     },
     {
       "name": "Frameworks and Libraries",
-      "keywords": [
-        "Langchain",
-        "Pytorch",
-        "Tensorflow",
-        "Pandas",
-        "Numpy",
-        "HuggingFace",
-        "FastAPI",
-        "GIS",
-        "River"
-      ]
+      "keywords": ["Langchain", "Pytorch", "Tensorflow", "Pandas", "Numpy", "HuggingFace", "FastAPI", "GIS", "River"]
     }
   ],
   "languages": [
@@ -194,7 +162,7 @@
       "icon": ""
     }
   ],
- 
+
   "references": [
     {
       "name": "Prof. Paolo Tonella",
@@ -218,21 +186,21 @@
       "summary": "Graduation Thesis - Usage of Computer Vision for Illegal Landfills Detection",
       "highlights": ["Deep Learning", "Computer Vision", "Remote Sensing"],
       "startDate": "2022",
-      "endDate":"2022"
+      "endDate": "2022"
     },
     {
       "name": "A Generative Approach for Facial Expression Data Augmentation",
       "summary": "Advanced Deep Learning Conference - Politecnico di Milano",
       "highlights": ["Deep Learning", "Computer Vision", "GAN"],
       "startDate": "2022",
-      "endDate":"2022"
+      "endDate": "2022"
     },
     {
       "name": "RGB Image Mosaicing via Multi-Graph Synchronization",
       "summary": "Computer Vision Conference - Politecnico di Milano",
       "highlights": ["Computer Vision", "Image Mosaicing"],
       "startDate": "2022",
-      "endDate":"2022"
+      "endDate": "2022"
     }
   ]
 }

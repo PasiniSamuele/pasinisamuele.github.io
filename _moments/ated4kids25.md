@@ -4,8 +4,8 @@ title: Ated4Kids 25
 description: Summer Camp in <b>Melide</b>, Switzerland
 importance: 4
 img: /assets/img/ated4kids25/thumb.jpg
-
 ---
+
 I managed to participate in the ated4Kids Summer Camp this week, arranged in Melide by Ated-Associazione Ticinese Evoluzione Digitale. It's my second collaboration with Ated, and it's always a pleasure to work with their dedicated team.
 A Glimpse into the Summer Camp!
 
@@ -19,9 +19,10 @@ A Glimpse into the Summer Camp!
         <div class="col-sm-6 mt-3 mt-md-0">
             {% include figure.liquid loading="eager" path="assets/img/ated4kids25/02.jpg" class="img-fluid rounded z-depth-1" %}
         </div>
-    
+
 
     </div>
+
 </div>
 <div class="row justify-content-sm-center">
     <div class="row justify-content-sm-center">
@@ -33,9 +34,10 @@ A Glimpse into the Summer Camp!
         <div class="col-sm-6 mt-3 mt-md-0">
             {% include figure.liquid loading="eager" path="assets/img/ated4kids25/04.jpg" class="img-fluid rounded z-depth-1" %}
         </div>
-    
+
 
     </div>
+
 </div>
 
 <div class="row justify-content-sm-center">
@@ -44,7 +46,8 @@ A Glimpse into the Summer Camp!
         <div class="col-sm-12 mt-3 mt-md-0">
             {% include video.liquid  path="assets/img/ated4kids25/05.mp4" class="img-fluid rounded z-depth-1" controls=true  %}
         </div>
-    
+
 
     </div>
+
 </div>

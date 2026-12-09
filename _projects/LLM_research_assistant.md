@@ -12,7 +12,7 @@ However, LLMs are just models trained to predict the next single token, and this
 
 The need of chaining the LLMs with traditional software stack to build larger applications gave rise to <b>Langchain</b>, one of the most fast-growing Open-Source projects of all time.
 
-The simple idea of Langchain is to allow the interaction between models and other software (APIs,  databases, …) through a common interface.
+The simple idea of Langchain is to allow the interaction between models and other software (APIs, databases, …) through a common interface.
 
 One of the most powerful technologies (simply integrable with Langchain) is <b>Retrieval Augmented Generation</b> <d-cite key="lewis2020retrieval"></d-cite>.
 
@@ -45,7 +45,7 @@ I started with the bibliography of my Master Thesis (40 papers) about WSOD in RS
 I used to the LLM to answer a question about PCIR, one of the most relevant networks in the literature.
 There is not additional experiment/question, since it was made just for assessment.
 
-I used the Langchain framework, and most  of the tools in the indexing pipeline are the default ones:
+I used the Langchain framework, and most of the tools in the indexing pipeline are the default ones:
 <ul>
     <li>RecursiveTextSplitter as splitter</li>
     <li>Chroma as vectorstore</li>
@@ -55,101 +55,46 @@ I used the Langchain framework, and most  of the tools in the indexing pipeline 
 
 Grobid is a machine learning library for extracting, parsing, and re-structuring raw documents.
 It is designed to be used with academic papers and it uses a cascade of sequence labelling models, that can be selected among ML architecture such as CRF and other DL models.
-The models do not work on text but on Layout Tokens. 
+The models do not work on text but on Layout Tokens.
 Grobid could be used (and integrated into Langchain) to parse papers in PDF format into Documents.
 
 The basic experiment (without RAG) is performed using this prompt:
 
 ```html
-System: The user will provide one or more questions 
-related to a scientific argument. 
-You are a paper writing assistant that 
-writes a paragraph that answers to the questions.
-
-Notice that the paragraph will be 
-part of a scientific paper, 
-so the writing style must be technical and formal.
-
-
-Human: What are the main components and the
-key innovations of Progressive Contextual Instance Refinement (PCIR)?
-
+System: The user will provide one or more questions related to a scientific argument. You are a paper writing assistant that writes a paragraph that
+answers to the questions. Notice that the paragraph will be part of a scientific paper, so the writing style must be technical and formal. Human: What
+are the main components and the key innovations of Progressive Contextual Instance Refinement (PCIR)?
 ```
 
 The answer is inaccurate and partially hallucinating.
 
 ```html
-Progressive Contextual Instance Refinement (PCIR) is a 
-novel approach in the field of computer vision that 
-aims to improve the accuracy of object detection and 
-instance segmentation tasks. 
-
-The main components of PCIR include a backbone network, 
-a contextual module, and an instance refinement module. 
-
-The backbone network is responsible for extracting 
-high-level features from the input image. 
-
-The contextual module utilizes contextual information 
-to enhance the representation of objects and their surrounding context. 
-
-This module incorporates a contextual attention mechanism 
-that selectively focuses on relevant regions. 
-
-The instance refinement module refines the initial object 
-proposals by iteratively updating the bounding box coordinates 
-and segmentation masks. 
-
-It employs a progressive refinement strategy that 
-gradually improves the accuracy of the detected instances. 
-
-The key innovation of PCIR lies in its ability to 
-effectively leverage contextual information and refine 
-object instances in a progressive manner, 
-leading to improved performance in object detection and 
-instance segmentation tasks.
+Progressive Contextual Instance Refinement (PCIR) is a novel approach in the field of computer vision that aims to improve the accuracy of object
+detection and instance segmentation tasks. The main components of PCIR include a backbone network, a contextual module, and an instance refinement
+module. The backbone network is responsible for extracting high-level features from the input image. The contextual module utilizes contextual
+information to enhance the representation of objects and their surrounding context. This module incorporates a contextual attention mechanism that
+selectively focuses on relevant regions. The instance refinement module refines the initial object proposals by iteratively updating the bounding box
+coordinates and segmentation masks. It employs a progressive refinement strategy that gradually improves the accuracy of the detected instances. The
+key innovation of PCIR lies in its ability to effectively leverage contextual information and refine object instances in a progressive manner, leading
+to improved performance in object detection and instance segmentation tasks.
 ```
 
 Applying RAG, the prompt became the following (with the context filled at run time):
- 
+
 ```html
-System: The user will provide one or more questions 
-related to a scientific argument. 
-You are a paper writing assistant that 
-writes a paragraph that answers to the questions.
-
-Notice that the paragraph will be 
-part of a scientific paper, 
-so the writing style must be technical and formal.
-
-Use the following pieces of retrieved context 
-to write a more complete paragraph:
-Context: {context}
-
-Human: What are the main components and the
-key innovations of Progressive Contextual Instance Refinement (PCIR)?
+System: The user will provide one or more questions related to a scientific argument. You are a paper writing assistant that writes a paragraph that
+answers to the questions. Notice that the paragraph will be part of a scientific paper, so the writing style must be technical and formal. Use the
+following pieces of retrieved context to write a more complete paragraph: Context: {context} Human: What are the main components and the key
+innovations of Progressive Contextual Instance Refinement (PCIR)?
 ```
 
 In this case the result is much more precise and compatible with the writing style of a scientific paper.
 
 ```html
-The main components of Progressive Contextual Instance Refinement 
-(PCIR) are the DCIR module and the PPSP module. 
-
-The DCIR module is responsible for mining all 
-potential instances existing in the images, 
-while the PPSP module removes noisy negative samples 
-and maintains the diversity of the samples. 
-
-These two modules work together to progressively 
-refine the contextual instances. 
-
-The key innovation of PCIR lies in its ability 
-to effectively combine these two modules to 
-achieve superior performance in weakly supervised object detection. 
-
-Experiments conducted on the NWPU VHR-10.v2 and 
-DIOR data sets have clearly demonstrated the 
-effectiveness of PCIR compared to state-of-the-art 
-methods under a weakly supervised paradigm.
+The main components of Progressive Contextual Instance Refinement (PCIR) are the DCIR module and the PPSP module. The DCIR module is responsible for
+mining all potential instances existing in the images, while the PPSP module removes noisy negative samples and maintains the diversity of the
+samples. These two modules work together to progressively refine the contextual instances. The key innovation of PCIR lies in its ability to
+effectively combine these two modules to achieve superior performance in weakly supervised object detection. Experiments conducted on the NWPU
+VHR-10.v2 and DIOR data sets have clearly demonstrated the effectiveness of PCIR compared to state-of-the-art methods under a weakly supervised
+paradigm.
 ```

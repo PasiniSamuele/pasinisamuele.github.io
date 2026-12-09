@@ -39,7 +39,7 @@ repo_trophies:
 external_services:
   github_readme_stats_url: https://github-readme-stats.vercel.app
   github_profile_trophy_url: https://github-profile-trophy.vercel.app
-  
+
 # -----------------------------------------------------------------------------
 # RSS Feed
 # -----------------------------------------------------------------------------
@@ -179,7 +179,6 @@ collections:
   moments:
     output: true
     permalink: /moments/:path/
-
 
 announcements:
   enabled: true

@@ -5,7 +5,6 @@ description: RGB Image Mosaicing via Multi-graph synchronization
 importance: 2
 related_publications: false
 bibliography: 2022-10-18-mosaicing.bib
-
 ---
 
 Image mosaicing is an effective means of constructing a single seamless image by aligning multiple partially overlapped images.
@@ -32,28 +31,23 @@ In the following, we provide some definitions that are useful for a better under
 
 A multi-graph $$\mathcal{G} = (\mathcal{V}, \mathcal{E}, s, t)$$ is a directed graph with multi-edges, where $$\mathcal{V}$$ is the set of vertices, $$\mathcal{E}$$ is the set of edges, $$s: \mathcal{E} \to \mathcal{V}$$ is a function that maps an edge to its source vertex, and $$t: \mathcal{E} \to \mathcal{V}$$ is function mapping an edge to its target vertex.
 
-
-
 <h4>Multi-edge (Multi-arc)</h4>
 
 Considering a multi-graph $$\mathcal{G} = (\mathcal{V}, \mathcal{E}, s, t)$$, the multi-edge $$E(i, j)$$ is the set of edges having the same source and destination vertices:
 
 $$\begin{gathered} E(i, j) = \{ e \in \mathcal {E} \colon s(e) = i \land t(e) = j \}. \end{gathered}$$
 
-
 <h4>Group-labeled multi-graph</h4>
 
-A $$\Sigma$$-labeled multi-graph is a tuple $$\Gamma = (\mathcal{V}, \mathcal{E}, s, t, z)$$ where $$\mathcal{G} = (\mathcal{V}, \mathcal{E}, s, t)$$ is a multi-graph and $$z: \mathcal{E} \to \Sigma$$ is the edge labeling function. The edge set $$\mathcal{E}$$ satisfies the following property: if $$e \in \mathcal{E}$$ with $$s(e) = u \land t(e) = v$$, then $$e' \in \mathcal{E}$$ with $$s(e') = u \land t(e') = v$$, and $$z$$ satisfies: 
+A $$\Sigma$$-labeled multi-graph is a tuple $$\Gamma = (\mathcal{V}, \mathcal{E}, s, t, z)$$ where $$\mathcal{G} = (\mathcal{V}, \mathcal{E}, s, t)$$ is a multi-graph and $$z: \mathcal{E} \to \Sigma$$ is the edge labeling function. The edge set $$\mathcal{E}$$ satisfies the following property: if $$e \in \mathcal{E}$$ with $$s(e) = u \land t(e) = v$$, then $$e' \in \mathcal{E}$$ with $$s(e') = u \land t(e') = v$$, and $$z$$ satisfies:
 
 $$z(e) = z(e')^{-1}$$
-
 
 <h4>Consistent labeling</h4>
 
 Let $$\Gamma = (\mathcal{V}, \mathcal{E}, s, t, z)$$ be a $$\Sigma$$-labelled multi-graph and let $$x : \mathcal{V} \to \Sigma$$ be a vertex labeling. We say that $$x$$ is a consistent labeling if and only if the following condition holds $$\forall i, j \in \mathcal{V}$$ and $$\forall e \in \mathcal{E}$$ such that $$(s(e), t(e)) = (i, j)$$:
 
 $$z(e) = x(i) * x(j)^{-1} $$
-
 
 <h4>Multi-graph synchronization</h4>
 
@@ -68,13 +62,12 @@ At the same time, the label of every edge $$e: \in E(i, j)$$ represents an estim
 Being $$K$$ the multi-arc cardinality (or multi-edge degree) of $$\Gamma$$, $$K$$ homographies will be estimated from image $$i$$ to image $$j$$.
 We call $$H_{ji}$$ the set of homographies estimated from $$i$$ to $$j$$ and $$H_{ji}^k$$ the $$k$$-th homography estimated from $$i$$ to $$j$$. Thus, $$H_{ji}^k$$ will be the label of the $$k$$-th edge $$e \in E(i, j)$$.
 
-
 To build the graph, it is necessary to estimate pairwise homographies. To estimate a homography $$h \in H_{ji}$$, it is necessary to extract features from image $$i$$ and image $$j$$ first. To perform feature extraction <i>SIFT</i> <d-cite key="Lowe2004"></d-cite> algorithm is applied to image $$i$$ and image $$j$$. Based on the extracted features, <i>FLANN</i> algorithm <d-cite key="inproceedings"></d-cite> is then used to match features of image $$i$$ and $$j$$, obtaining a set of correspondences.
 The low quality matches are filtered out using the Lowe's ratio-test <d-cite key="Lowe2004"></d-cite>. The basic idea is that each key-point $$k$$ of the first image is matched with a set of key-points from the second image. For each key-point $$k$$, the best two matches (in term of distance from $$k$$) are kept aside. Lowe's test checks that the two distances are sufficiently different and if they are not, then $$k$$ is eliminated.
 Finally, to perform robust homography estimation, <i>RANSAC</i> <d-cite key="10.1145/358669.358692"></d-cite> algorithm is used on the correspondences between features of image $$i$$ and $$j$$.
 The same procedure can be used to estimate every homography $$H_{ji}^k$$. Being <i>RANSAC</i> a non-deterministic algorithm, given $$h1, h2 \in H_{ji}$$, the estimated homographies can be different: $$h1 \neq h2$$.
 
-Once the multi-graph has been designed, the first step of <i>MULTISYNC</i> is to apply an iterative greedy algorithm to expand the multi-graph to obtain a simple graph retaining all the pairwise information. 
+Once the multi-graph has been designed, the first step of <i>MULTISYNC</i> is to apply an iterative greedy algorithm to expand the multi-graph to obtain a simple graph retaining all the pairwise information.
 The basic idea is to replicate the source or target vertices, allowing to expand each multi-edge into a number of simple edges equal to its cardinality.
 
 {% include figure.liquid path="assets/img/mosaicing/exp_graph.png" title="Multi-graph expansion" class="img-fluid rounded z-depth-1" %}
@@ -87,15 +80,15 @@ To account for this, <b>Dal Cin et al.</b> <d-cite key="DalCin2021"></d-cite>, p
 
 Let $$n$$ denote the number of vertices of the expanded graph and let's call $$X$$ the $$3n \times 3$$ block matrix collecting all the unknowns and $$Z$$ the $$3n \times 3n$$ one containing all the homographies:
 
-$$\begin{equation*}
-        X = \begin{bmatrix} 
-                x{(1)} \\ x{(2)} \\ \vdots \\ x{(n)} 
-            \end{bmatrix} 
+$$ \begin{equation*}
+        X = \begin{bmatrix}
+                x{(1)} \\ x{(2)} \\ \vdots \\ x{(n)}
+            \end{bmatrix}
             \!\!, \,\,\,\,
-        Z = \begin{bmatrix} 
+        Z = \begin{bmatrix}
                 {I}_{3} & z{(1,2)} & \dots  & z{(1,n)} \\
-                z{(2,1)}  &  I_{3}     & \dots  & z{(2,n)} \\ 
-                \vdots    & \vdots   & \ddots & \vdots \\ 
+                z{(2,1)}  &  I_{3}     & \dots  & z{(2,n)} \\
+                \vdots    & \vdots   & \ddots & \vdots \\
                 z{(n,1)}  & z{(n,2)} & \dots  & {I}_{3}
             \end{bmatrix}
     \end{equation*}$$
@@ -116,7 +109,7 @@ $$ \min _{{X}} \| {M}{X} \|_F^2 \quad \text {subject to } {X}^\top {X} = {I}_3, 
 where $$ {M} = {Z}_A  - ( {D} \otimes {I}_3)$$ is defined from the matrix of incomplete relative measurements, $${D}$$ is the degree matrix of the graph and $${C}$$ is the matrix used to impose the identity constraints between replicated vertices.
 
 Finally, the stationary points of the cost function can be retrieved using a closed-form solution.
-The hidden labels are given by the eigenvectors of 
+The hidden labels are given by the eigenvectors of
 
 $${S} = ( {I} - {C}{C}^\dagger){M}^\top {M}$$
 
@@ -149,13 +142,13 @@ To verify the effectiveness of the proposed approaches, we compared their result
 
 <b>Edge-Averaging Stitching</b>: given a graph-representation of pair-wise homographies with multi-edges, instead of expanding the graph as in <d-cite key="DalCin2021"></d-cite>, the idea is to reduce the problem to Simple-Graph stitching by averaging together the $$K$$ multi-edges having the same source and destination nodes and obtaining a simple graph.
 The resulting arc from vertex $$i$$ to vertex $$j$$ is labeled with $$H_{ji} = \frac{1}{K} \sum_{k=1}^{K} H_{ji}^k$$.
-    
+
 <b>Multi-graph Stitching</b>: this is our first proposed method.
 
 <b>Multi-patch Stitching</b>: this is our second proposed method.
 
 <b>Multi-patch Edge-Averaging Stitching</b>: the basic idea, in this case, is the same as the previous method with the only difference that the naive solution to the multi-graph synchronization problem (<i>edge averaging</i>) is applied on the patch graph.
-    
+
 
 An important remark is that averaging is not an operation that is well-defined for every group <d-cite key="DalCin2021"></d-cite>. In particular, in the case of homographies (<i>SL(3)</i>), averaging is not a theoretically sustained operation.
 This means that there are no theoretical guarantees that edge labels obtained in Edge-Averaging Stitching and Multi-patch Edge-Averaging Stitching are homographies.
@@ -179,7 +172,9 @@ The desired mosaics for the datasets are not available, so there is no available
 Furthermore, given the absence of ground truth to evaluate the correctness and goodness of the applied methods, we decided to implement a procedure that allows the creation of noisy images. In particular, the idea is to add some Gaussian noise to the points estimated by SIFT. Then, the methods are applied one by one and the resulting global homographies are compared with those obtained by applying simple-graph synchronization in a noise-free scenario, considered as ground truth.
 To compare the estimated labels $$x_i$$ with the ground-truth ones $$x_{GT}$$, the error is defined as the Frobenius norm of the deviation from the identity:
 $$
+
     \mathcal{E}_{i} = \| I_3 - (x_{GT} \; x_i^{-1})\|_{F} \quad \quad \forall i \in \mathcal{V}
+
 $$
 In this way, it is possible to understand the effectiveness of each method in dealing with noise data. The experiments have been conducted on different datasets 50 times to get a more robust estimate, changing the noise standard deviation and the multi-edge degree. It is important to notice that the multi-edge degree only influences <i>Edge-Averaging stitching</i> and <i>Multi-graph stitching</i> since they work on multi-graphs.
 
@@ -211,9 +206,9 @@ Let's now analyze the results.
 </div>
 {% include figure.liquid path="assets/img/mosaicing/legenda.png" title="legenda" class="img-fluid rounded z-depth-1" %}
 
-<i>Basic stitching</i> is the simplest, fastest and most intuitive method that we analysed. It can work even with acyclic graphs, however, given the fact that images are added one at a time to the mosaic, the error tends to accumulate. In fact, this approach does not exploit any global information but only the local one present in the two images that are being stitched. 
+<i>Basic stitching</i> is the simplest, fastest and most intuitive method that we analysed. It can work even with acyclic graphs, however, given the fact that images are added one at a time to the mosaic, the error tends to accumulate. In fact, this approach does not exploit any global information but only the local one present in the two images that are being stitched.
 
-<i>Simple-graph stitching</i> tries to overcome this problem by exploiting cycles present in the graph and distributing the error that is present on the single edges. In principle, this should allow producing better results than the previous method. However, we noticed that while on real data (noise-free scenario), the results produced by the two methods are almost identical from a qualitative point of view, those produced on synthetic data vary according to the dataset that is used. 
+<i>Simple-graph stitching</i> tries to overcome this problem by exploiting cycles present in the graph and distributing the error that is present on the single edges. In principle, this should allow producing better results than the previous method. However, we noticed that while on real data (noise-free scenario), the results produced by the two methods are almost identical from a qualitative point of view, those produced on synthetic data vary according to the dataset that is used.
 
 We believe that this is due to the fact that <i>Simple-graph stitching</i> has a higher probability to encounter outlier edges since it takes into consideration all the edges present in the graph (while <i>Basic stitching</i> only considers a subset of them). Outlier edges are edges heavily affected by noise, that bring a negative contribution to the overall performance of the method. A more robust procedure should be taken into consideration in future works.
 
@@ -223,7 +218,7 @@ This is due to the fact that having multiple measurements between the same pair 
 
 <i>Edge-Averaging stitching</i> also exploit the information from the multi-edges, in a more naive way w.r.t. <i>Multi-graph stitching</i>. Surprisingly, in our results, the performance of the two methods is the same. Note that no theoretical guarantees are present in the case of <i>Edge-Averaging stitching</i>. Several experiments demonstrated that the average of the edges is still close to be in <i>SL(3)</i>. This aspect should be better analysed in the future.
 
-Regarding <i>Multi-Patch stitching</i> (the other proposed method), we observed that it performs worse than the others on some datasets in a noise-free scenario while it is always the worst when noise is added. Using its variant <i>Multi-Patch Edge-Averaging stitching</i>, performances seem to get better in many cases, being comparable to those provided by <i>Basic stitching</i> and <i>Simple-graph stitching</i>. 
+Regarding <i>Multi-Patch stitching</i> (the other proposed method), we observed that it performs worse than the others on some datasets in a noise-free scenario while it is always the worst when noise is added. Using its variant <i>Multi-Patch Edge-Averaging stitching</i>, performances seem to get better in many cases, being comparable to those provided by <i>Basic stitching</i> and <i>Simple-graph stitching</i>.
 
 Given that <i>Multi-Patch stitching</i> solves synchronization problems on each patch locally, the solution obtained by synchronizing the patch graph is not guaranteed to be the global optimum since only a portion of the available global information is exploited. Thus, it is reasonable that its performances are worse than methods not based on patches. However, <i>Multi-Patch Edge-Averaging stitching</i> seems to reduce this effect.
 
@@ -242,3 +237,4 @@ Future research could focus on:
 </ul>
 
 You can find the implementation in the <a href ="https://github.com/fasana-corrado/RGB-Mosaicing-via-Multigraph-Synchronization">linked repository</a>.
+$$

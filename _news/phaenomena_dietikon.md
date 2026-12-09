@@ -14,4 +14,4 @@ On Friday, we had the pleasure of presenting our interactive installation “Sta
 
 Our installation allows to modify racetracks and observe how autonomous driving vehicles adapt in real time, exploring the possibilities and the limits of the AI-driven mobility.
 
-You can find some snapshots of PHÄNOMENA on Tour in  <a href = "https://pasinisamuele.github.io/moments/phaenomena/">Moments</a>
+You can find some snapshots of PHÄNOMENA on Tour in <a href = "https://pasinisamuele.github.io/moments/phaenomena/">Moments</a>

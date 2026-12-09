@@ -1,0 +1,38 @@
+- title: Journal Reviewer
+
+  contents:
+    - title: Empirical Software Engineering (EMSE)
+      institution: Springer
+      linkitems:
+        - link: https://link.springer.com/journal/10664
+          linkname: journal
+
+    - title: IEEE Transactions on Software Engineering (TSE)
+      institution: IEEE Computer Society
+      linkitems:
+        - link: https://www.computer.org/csdl/journal/ts
+          linkname: journal
+
+- title: Organizing Committee
+
+  contents:
+    - title: DeepTest 2026
+      institution: Co-located with ICSE 2026, Rio de Janeiro
+      year: 2026
+      maindescription: 7th International Workshop on Deep Learning for Testing and Testing for Deep Learning
+      linkitems:
+        - link: https://conf.researchr.org/home/icse-2026/deeptest-2026
+          linkname: website
+
+- title: Grants
+
+  contents:
+    - title: SNF Agora Project
+      institution: Swiss National Science Foundation (SNSF)
+      maindescription: Member of the submission team (awarded)
+
+    - title: Swiss AI Grant
+      maindescription: Member of the submission team (awarded)
+
+    - title: Swiss AI Grant
+      maindescription: Member of the submission team (awarded)

@@ -37,8 +37,8 @@
       "position": "Researcher and Teaching Assistant",
       "startDate": "2024",
       "endDate": "now",
-      "summary": "My research is related to Deep Learning and LLMs, with a specific focus on Adversarial/Poisoning attacks and the usage of LLMs for code generation.",
-      "highlights": ["Deep Learning", "NLP", "LLM"]
+      "summary": "My research is related to Functional and Security Testing of LLMs and other Deep Learning models.",
+      "highlights": ["Deep Learning", "NLP", "LLM", "AI Testing"]
     },
     {
       "name": "ProfessionAI",

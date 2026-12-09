@@ -3,6 +3,15 @@ github_users:
 
 github_repos:
   - PasiniSamuele/Robust-Attack-Detectors-LLM
+  - PasiniSamuele/Adversarial_XSS
   - PasiniSamuele/LLM_research_assistant
   - PasiniSamuele/ECycleGAN-face-emotion
   - fasana-corrado/RGB-Mosaicing-via-Multigraph-Synchronization
+
+# shown on the plain repo cards (used when repo_stats is disabled)
+descriptions:
+  PasiniSamuele/Robust-Attack-Detectors-LLM: Evaluating and improving the robustness of LLM-generated security attack detectors with RAG and Self-Ranking.
+  PasiniSamuele/Adversarial_XSS: LLM and reinforcement learning experiments on adversarial attack and defence strategies for XSS.
+  PasiniSamuele/LLM_research_assistant: An LLM research assistant based on RAG and other techniques.
+  PasiniSamuele/ECycleGAN-face-emotion: Face emotion translation with CycleGAN (Advanced Deep Learning project).
+  fasana-corrado/RGB-Mosaicing-via-Multigraph-Synchronization: Image mosaicing via multi-graph synchronization.

@@ -480,6 +480,21 @@ footer.sticky-bottom {
   }
 }
 
+.repo-plain {
+  width: 100%;
+
+  a.card {
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .repo-plain {
+    width: 50%;
+  }
+}
+
 // Blog
 
 .header-bar {

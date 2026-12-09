@@ -148,6 +148,7 @@ At the moment, the obtained results prevent proceeding with a localization task.
 
 The experiments confirm the importance of tackling class co-occurrence and imbalance, as well as the need for more data.
 For these reasons, future work will concentrate on:
+
 <ul>
     <li>Extending the data set, with a special focus on the previously describes issues</li>
     <li>Exploiting hyper-spectral data to reduce the effects of inter-class similarity and intra-class diversity</li>

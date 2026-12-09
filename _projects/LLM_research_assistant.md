@@ -19,6 +19,7 @@ One of the most powerful technologies (simply integrable with Langchain) is <b>R
 RAG was proposed by Meta in NeurIPS 2020.
 They combined LLM (parametric memories) with information retrieval (non-parametric memories) to increase and update the knowledge without additional training.
 More specifically, they combine these components in a probabilistic model:
+
 <ul>
     <li>The retriever provides latent documents conditioned on the input.</li>
     <li>The seq2seq model conditions on these latent documents together with the input to generate the output.</li>
@@ -30,6 +31,7 @@ A typical RAG application has two main components:
 </ul>
 
 The indexing is composed by several substeps in Langchain:
+
 <ul>
     <li><b>Load</b>: First we need to load our data. This is done with <b>DocumentLoaders</b>.</li>
     <li><b>Split</b>: <b>Text splitters</b> break large <b>Documents</b> into smaller chunks. This is useful both for indexing data and for passing it into a model, since large chunks are harder to search over and won’t fit in a model’s finite context window.</li>
@@ -46,6 +48,7 @@ I used to the LLM to answer a question about PCIR, one of the most relevant netw
 There is not additional experiment/question, since it was made just for assessment.
 
 I used the Langchain framework, and most of the tools in the indexing pipeline are the default ones:
+
 <ul>
     <li>RecursiveTextSplitter as splitter</li>
     <li>Chroma as vectorstore</li>

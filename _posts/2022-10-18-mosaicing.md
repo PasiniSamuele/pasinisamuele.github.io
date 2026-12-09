@@ -50,6 +50,7 @@ In this specific scenario, the global homographies represent the unknown states 
 As explained in <d-cite key="DalCin2021"></d-cite>, the basic solution to multi-graph synchronization is <i>edge averaging</i>, <i>i.e</i>, converting a multi-graph into a simple-graph by averaging the measurements of the edges having the same source and destination nodes. However, edge-averaging is not well defined for all the groups. For instance, while it is possible to average rotations <d-cite key="Hartley2012RotationA"></d-cite>, there is not a theoretically sustained averaging for homographies. Thus, we study the results provided by edge averaging in the case of homographies and compare them with multi-graph synchronization.
 The same multi-graph framework <d-cite key="DalCin2021"></d-cite> can be applied to partition classical synchronization tasks, achieving a good trade-off between accuracy and complexity.
 The whole procedure can be seen as composed of three main steps:
+
 <ul>
     <li> <b>Graph Building</b>: in this phase, the graph representation of the pairwise homographies, able to align one image to another one, is built.</li>
     <li> <b>Image Alignment</b>: in this phase, multi-graph synchronization is applied to the previously constructed graph.

@@ -6,7 +6,7 @@
     "email": "samu.pasini98@gmail.com",
     "phone": "(+39) 3494150449",
     "url": "https://pasinisamuele.github.io/",
-    "summary": "Deep Learning Engineer and Researcher at USI",
+    "summary": "PhD researcher at USI Lugano working on LLM and Deep Learning testing, publishing in major AI and Software Engineering venues, with hands-on LLM fine-tuning.",
     "location": {
       "postalCode": "22040",
       "city": "Lurago d'Erba",
@@ -34,27 +34,43 @@
   "work": [
     {
       "name": "USI - Università della Svizzera Italiana",
-      "position": "Researcher and Teaching Assistant",
+      "position": "PhD Researcher and Teaching Assistant",
       "startDate": "2024",
       "endDate": "now",
-      "summary": "My research is related to Functional and Security Testing of LLMs and other Deep Learning models.",
-      "highlights": ["Deep Learning", "NLP", "LLM", "AI Testing"]
+      "summary": "Functional and security testing of LLMs and deep-learning-based systems.",
+      "highlights": [
+        "Built metamorphic and coverage-based testing for RAG-based systems.",
+        "Improved the robustness of LLM-generated security code and DL detectors using RAG and Self-Ranking.",
+        "Prepared two funded Swiss AI Initiative grant applications (37k GPU hours in total) for the CSCS Alps supercomputer; multi-node training on NVIDIA GH200 nodes with Slurm and containerised environments.",
+        "Fine-tuning LLMs up to 100B+ parameters with SFT and RL / GRPO, full and PEFT / LoRA.",
+        "Trained trojaned LLMs and other DL models to detect trojans via SAEs and spectral analysis (ongoing).",
+        "Trained via RL an attacker LLM that learns to jailbreak target LLMs (ongoing).",
+        "Organised the first LLM testing tool competition (DeepTest @ ICSE 2026): built the benchmark, ranked the tools."
+      ]
+    },
+    {
+      "name": "Phänomena on Tour – \"Stay on Track!\"",
+      "position": "Technical Lead, AI Exhibit",
+      "startDate": "2025",
+      "endDate": "2026",
+      "summary": "Autonomous-driving stage of the Swiss exhibition Phänomena (2026).",
+      "highlights": ["Created and managed \"Stay on Track!\", the autonomous-driving stage of the Swiss exhibition Phänomena (2026)."]
     },
     {
       "name": "ProfessionAI",
-      "position": "Teacher",
+      "position": "AI Instructor",
       "startDate": "2024",
       "endDate": "now",
-      "summary": "Teacher of PyTorch and Transformers courses",
-      "highlights": ["Deep Learning", "Computer Vision", "PyTorch", "Transformers", "Langhchain", "HuggingFace"]
+      "summary": "Online courses on deep learning and Transformers.",
+      "highlights": ["Recorded courses on PyTorch (2024) and Transformers (2026): deep learning, CV, NLP, HuggingFace, LangChain."]
     },
     {
       "name": "Mindearth",
       "position": "Computer Vision Engineer",
       "startDate": "2023",
-      "endDate": "2024",
-      "summary": "Development of AI-enabled location intelligence solutions using real-life spatial-temporal data for B2B sectors.",
-      "highlights": ["Deep Learning", "Computer Vision"]
+      "endDate": "2023",
+      "summary": "Computer vision on street-level and remote-sensing imagery for B2B applications across several sectors.",
+      "highlights": ["Built classification, segmentation and object detection models on street-level and remote-sensing imagery."]
     }
   ],
   "education": [
@@ -63,7 +79,8 @@
       "location": "Lugano",
       "studyType": "PhD",
       "startDate": "2024",
-      "endDate": "now"
+      "endDate": "now",
+      "area": "Computer Science"
     },
     {
       "institution": "Politecnico di Milano",
@@ -71,7 +88,7 @@
       "studyType": "Master's Degree",
       "startDate": "2020",
       "endDate": "2022",
-      "area": "Computer Science and Egineering"
+      "area": "Computer Science and Engineering"
     },
     {
       "institution": "Politecnico di Milano",
@@ -79,7 +96,7 @@
       "studyType": "Bachelor's Degree",
       "startDate": "2017",
       "endDate": "2020",
-      "area": "Computer Science and Egineering"
+      "area": "Computer Science and Engineering"
     },
     {
       "institution": "IIS Jean Monnet",
@@ -139,15 +156,23 @@
   "skills": [
     {
       "name": "Programming Languages",
-      "keywords": ["Python", "C", "C++", "Javascript", "Java", "Matlab"]
+      "keywords": ["Python", "C", "C++", "JavaScript", "Java", "MATLAB"]
     },
     {
-      "name": "Software Development",
-      "keywords": ["Programming Paradigms", "GIT", "CLI", "DBMS", "Docker", "AWS"]
+      "name": "LLM",
+      "keywords": ["Fine-tuning (SFT, PEFT / LoRA, RL)", "RAG", "Agents", "MCP", "LangChain", "vLLM", "Ollama"]
     },
     {
-      "name": "Frameworks and Libraries",
-      "keywords": ["Langchain", "Pytorch", "Tensorflow", "Pandas", "Numpy", "HuggingFace", "FastAPI", "GIS", "River"]
+      "name": "Evaluation",
+      "keywords": ["LLM evaluation & benchmarking", "RAGAS", "Interpretability (SAEs)", "Red teaming"]
+    },
+    {
+      "name": "ML & Data",
+      "keywords": ["PyTorch", "TensorFlow", "HuggingFace", "Pandas", "NumPy", "River", "GIS", "Data pipelines"]
+    },
+    {
+      "name": "HPC & Infra",
+      "keywords": ["CSCS Alps (GH200)", "Slurm", "Multi-node GPU training", "Docker", "Git", "Linux", "AWS", "Azure"]
     }
   ],
   "languages": [
@@ -162,7 +187,6 @@
       "icon": ""
     }
   ],
-
   "references": [
     {
       "name": "Prof. Paolo Tonella",

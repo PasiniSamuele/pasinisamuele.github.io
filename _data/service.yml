@@ -29,10 +29,8 @@
   contents:
     - title: SNF Agora Project
       institution: Swiss National Science Foundation (SNSF)
-      maindescription: Member of the submission team (awarded)
+      maindescription: Member of the submission team (funded)
 
-    - title: Swiss AI Grant
-      maindescription: Member of the submission team (awarded)
-
-    - title: Swiss AI Grant
-      maindescription: Member of the submission team (awarded)
+    - title: Swiss AI Initiative Grants (x2)
+      institution: CSCS - Swiss National Supercomputing Centre
+      maindescription: Prepared two funded grant applications, 37k GPU hours in total on the Alps supercomputer
